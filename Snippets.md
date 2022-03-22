@@ -50,8 +50,6 @@ function onWindowResize(){
 
 init();
 animate();
-
-// ---
 ```
 
 ### Add lights to threejs scene  
@@ -188,4 +186,34 @@ for(let p=0; p<array.length; p++) {
   else { midFreqArray[midIdx] = array[p]; midIdx++; }
 }
 vizObjInstance.renderFrame(FREQOBJ);
+```
+
+### Add particles to scene
+```
+let particles = new THREE.Geometry();
+let pMaterial = new THREE.PointsMaterial({ size: 2, vertexColors: THREE.VertexColors });
+
+for (let p = 0; p < config.particleCount; p++) {
+
+  let pRat = p / config.particleCount;
+
+  let r = pRat * config.size;
+
+  let phi = Math.random() * Math.PI,
+      theta = Math.random() * Math.PI;
+  let pX = r * Math.sin(phi) * Math.cos(theta),
+      pZ = r * Math.cos(phi),
+      pY = r * Math.sin(phi) * Math.sin(theta),
+      particle = new THREE.Vector3(pX, pY, pZ);
+
+  particles.vertices.push(particle);
+  let col = new THREE.Color(config.R, config.G, config.B);
+  particles.colors.push(col);
+}
+
+particleSystem = new THREE.Points(particles, pMaterial);
+
+scene.add(particleSystem);
+
+setInterval(updateParticles, 200);
 ```
