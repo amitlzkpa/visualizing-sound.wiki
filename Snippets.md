@@ -12,6 +12,48 @@ const server = http.createServer(requestListener);
 server.listen(8080);
 ```
 
+### Basic threejs scene
+```
+let renderer, scene, camera, controls;
+
+function init() {
+    renderer = new THREE.WebGLRenderer();
+    renderer.setSize( window.innerWidth, window.innerHeight );
+    document.body.appendChild( renderer.domElement );
+    
+    
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+    camera.position.set( 20, 20, 20 );
+    controls = new THREE.OrbitControls( camera, renderer.domElement );
+    
+    scene.add( new THREE.AmbientLight( 0x222222 ) );
+    let light = new THREE.DirectionalLight( 0xffffff, 1 );
+    light.position.set( -20, 40, 0 );
+    scene.add( light );
+    scene.add( new THREE.AxesHelper( 20 ) );
+    
+    window.addEventListener( 'resize', onWindowResize, false );
+}
+
+function animate() {
+    requestAnimationFrame( animate );
+    renderer.render( scene, camera );
+}
+
+function onWindowResize(){
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize( window.innerWidth, window.innerHeight );
+}
+
+
+init();
+animate();
+
+// ---
+```
+
 ### Add lights to threejs scene  
 ```
 scene.add(new THREE.AmbientLight(0xffffff));
