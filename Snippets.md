@@ -190,30 +190,122 @@ vizObjInstance.renderFrame(FREQOBJ);
 
 ### Add particles to scene
 ```
-let particles = new THREE.Geometry();
-let pMaterial = new THREE.PointsMaterial({ size: 2, vertexColors: THREE.VertexColors });
 
-for (let p = 0; p < config.particleCount; p++) {
-
-  let pRat = p / config.particleCount;
-
-  let r = pRat * config.size;
-
-  let phi = Math.random() * Math.PI,
-      theta = Math.random() * Math.PI;
-  let pX = r * Math.sin(phi) * Math.cos(theta),
-      pZ = r * Math.cos(phi),
-      pY = r * Math.sin(phi) * Math.sin(theta),
-      particle = new THREE.Vector3(pX, pY, pZ);
-
-  particles.vertices.push(particle);
-  let col = new THREE.Color(config.R, config.G, config.B);
-  particles.colors.push(col);
+function average(arr){
+  let sum = 0;
+  for(let i=0; i<arr.length; i++){
+    sum += parseInt( arr[i], 10 );
+  }
+  return sum/arr.length;
 }
 
-particleSystem = new THREE.Points(particles, pMaterial);
 
-scene.add(particleSystem);
+let R = 0.89;
+let G = 0.62;
+let B = 0.17;
+let size = 4000;
+let sources = [
+  new THREE.Vector3(-300, 0, 500),
+  new THREE.Vector3(800, 0, -300),
+  new THREE.Vector3(400, 400, 100)
+];
+let avgPeriod: 20;
 
-setInterval(updateParticles, 200);
+
+let particleCount = 80000;
+let particleSystem = null;
+
+
+let frequencies = Array(3).fill(0);
+let waveLengths;
+
+let amplitudes = Array(3).fill(0);
+
+let sampleDistance;
+let waveSampleDistance;
+let cumulAmplitude;
+  
+let prevLowsArr;
+let prevMidsArr;
+let prevHigsArr;
+
+function init() {
+  let particles = new THREE.Geometry();
+  let pMaterial = new THREE.PointsMaterial({ size: 2, vertexColors: THREE.VertexColors });
+
+  for (let p = 0; p < config.particleCount; p++) {
+
+    let pRat = p / config.particleCount;
+
+    let r = pRat * config.size;
+
+    let phi = Math.random() * Math.PI,
+        theta = Math.random() * Math.PI;
+    let pX = r * Math.sin(phi) * Math.cos(theta),
+        pZ = r * Math.cos(phi),
+        pY = r * Math.sin(phi) * Math.sin(theta),
+        particle = new THREE.Vector3(pX, pY, pZ);
+
+    particles.vertices.push(particle);
+    let col = new THREE.Color(config.R, config.G, config.B);
+    particles.colors.push(col);
+  }
+
+  particleSystem = new THREE.Points(particles, pMaterial);
+
+  scene.add(particleSystem);
+
+  setInterval(updateParticles, 200);
+}
+```
+
+### Update particles
+```
+
+
+
+
+
+function updateParticles() {
+
+  if(!prevLowsArr) {
+    prevLowsArr = Array(config.avgPeriod).fill(0);
+    prevMidsArr = Array(config.avgPeriod).fill(0);
+    prevHigsArr = Array(config.avgPeriod).fill(0);
+  }
+
+  prevLowsArr.shift();
+  prevLowsArr.push(audFreqs["lowFreqArray"][0]);
+
+  prevMidsArr.shift();
+  prevMidsArr.push(audFreqs["midFreqArray"][0]);
+
+  prevHigsArr.shift();
+  prevHigsArr.push(audFreqs["higFreqArray"][0]);
+
+  frequencies[0] = average(prevLowsArr) / 20;
+  frequencies[1] = average(prevMidsArr) / 20;
+  frequencies[2] = average(prevHigsArr) / 20;
+
+  waveLengths = frequencies.map(f => config.size/f);
+
+  for(let i=0; i<config.particleCount; i++) {
+    p = particleSystem.geometry.vertices[i];
+    waveLengths.forEach((wv, idx) => {
+      sampleDistance = config.sources[idx].distanceTo(p);
+      waveSampleDistance = sampleDistance % wv;
+      amplitudes[idx] = Math.sin((waveSampleDistance/wv) * Math.PI * 2);
+    });
+    cumulAmplitude = amplitudes.reduce((a, b) => a + b)/amplitudes.length;
+    
+    c = (cumulAmplitude > 0.4) ? 1 : 0;
+    // c = 1 - cumulAmplitude;
+    particleSystem.geometry.colors[i] = new THREE.Color(c * config.R,
+                                                        c * config.G,
+                                                        c * config.B);
+  }
+  particleSystem.geometry.colorsNeedUpdate = true;
+
+}
+
 ```
