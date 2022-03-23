@@ -182,7 +182,6 @@ function updateParticles() {
 
 index.html
 ```
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -216,8 +215,8 @@ index.html
 
 app.js
 ```
-import * as THREE from "https://cdn.skypack.dev/three@0.136.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.skypack.dev/three@0.136.0/examples/jsm/controls/OrbitControls.js";
+import * as THREE from "https://cdn.skypack.dev/three@0.124.0/build/three.module.js";
+import { OrbitControls } from "https://cdn.skypack.dev/three@0.124.0/examples/jsm/controls/OrbitControls.js";
 
 let container, renderer, scene, camera, controls;
 
