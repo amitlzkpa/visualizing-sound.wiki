@@ -58,22 +58,6 @@ let cube = new THREE.Mesh(
 scene.add(cube);
 ```
 
-### Add a polar array of threejs cubes  
-```
-for (let j = 1; j < 6; j++) {
-  for (let i = 0; i < 12; i++) {
-    let cube = new THREE.Mesh(
-      new THREE.BoxGeometry(200, 200, 200, 1, 1, 1),
-      new THREE.MeshStandardMaterial({ color: 0xff0000 })
-    );
-    let r = i / 12;
-    cube.position.x = Math.cos(r * Math.PI * 2) * (2000 * j);
-    cube.position.z = Math.sin(r * Math.PI * 2) * (2000 * j);
-    scene.add(cube);
-  }
-}
-```
-
 ### Add particles to scene
 ```
 
