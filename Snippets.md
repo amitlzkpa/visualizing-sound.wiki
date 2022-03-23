@@ -14,39 +14,40 @@ server.listen(8080);
 
 ### Basic threejs scene
 ```
-let renderer, scene, camera, controls;
+let container, renderer, scene, camera, controls;
 
 function init() {
-    renderer = new THREE.WebGLRenderer();
-    renderer.setSize( window.innerWidth, window.innerHeight );
-    document.body.appendChild( renderer.domElement );
-    
-    
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
-    camera.position.set( 20, 20, 20 );
-    controls = new THREE.OrbitControls( camera, renderer.domElement );
-    
-    scene.add( new THREE.AmbientLight( 0x222222 ) );
-    let light = new THREE.DirectionalLight( 0xffffff, 1 );
-    light.position.set( -20, 40, 0 );
-    scene.add( light );
-    scene.add( new THREE.AxesHelper( 20 ) );
-    
-    window.addEventListener( 'resize', onWindowResize, false );
+  container = document.getElementById("threeContainer");
+  renderer = new THREE.WebGLRenderer();
+  container.appendChild(renderer.domElement);
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(
+    40,
+    container.clientWidth / container.clientHeight,
+    1,
+    10000
+  );
+  camera.position.set(2300, 2100, 1600);
+  controls = new OrbitControls(camera, renderer.domElement);
+  scene.add(new THREE.AmbientLight(0x222222));
+  let light = new THREE.DirectionalLight(0xffffff, 2);
+  light.position.set(3000, 2000, 1000);
+  scene.add(light);
+  scene.add(new THREE.AxesHelper(20));
+  window.addEventListener("resize", onWindowResize, false);
 }
 
 function animate() {
-    requestAnimationFrame( animate );
-    renderer.render( scene, camera );
+  requestAnimationFrame(animate);
+  renderer.render(scene, camera);
 }
 
-function onWindowResize(){
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize( window.innerWidth, window.innerHeight );
+function onWindowResize() {
+  camera.aspect = container.clientWidth / container.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(container.clientWidth, container.clientHeight);
 }
-
 
 init();
 animate();
@@ -54,37 +55,33 @@ animate();
 
 ### Add lights to threejs scene  
 ```
-scene.add(new THREE.AmbientLight(0xffffff));
-let light = new THREE.DirectionalLight(0xffffff, 1);
-light.position.set(-20, 40, 0);
+scene.add(new THREE.AmbientLight(0x222222));
+let light = new THREE.DirectionalLight(0xffffff, 2);
+light.position.set(3000, 2000, 1000);
 scene.add(light);
 ```
 
-### Add a threejs sphere to the scene  
+### Add a red cube to the scene  
 ```
-let geometry = new THREE.SphereGeometry(400, 32, 32);
-let material = new THREE.MeshBasicMaterial({
-  color: 0xffff00,
-  wireframe: true
-});
-let sphere = new THREE.Mesh(geometry, material);
-scene.add(sphere);
+let cube = new THREE.Mesh(
+  new THREE.BoxGeometry(1200, 1200, 1200, 1, 1, 1),
+  new THREE.MeshStandardMaterial({ color: 0xff0000 })
+);
+scene.add(cube);
 ```
 
-### Add a polar array of threejs spheres  
+### Add a polar array of threejs cubes  
 ```
 for (let j = 1; j < 6; j++) {
-  for (let i = 0; i < 24; i++) {
-    let geometry = new THREE.SphereGeometry(40, 4, 4);
-    let material = new THREE.MeshBasicMaterial({
-      color: 0xffff00,
-      wireframe: true
-    });
-    let sphere = new THREE.Mesh(geometry, material);
-    let r = i / 24;
-    sphere.position.x = Math.cos(r * Math.PI * 2) * (200 * j);
-    sphere.position.z = Math.sin(r * Math.PI * 2) * (200 * j);
-    scene.add(sphere);
+  for (let i = 0; i < 12; i++) {
+    let cube = new THREE.Mesh(
+      new THREE.BoxGeometry(200, 200, 200, 1, 1, 1),
+      new THREE.MeshStandardMaterial({ color: 0xff0000 })
+    );
+    let r = i / 12;
+    cube.position.x = Math.cos(r * Math.PI * 2) * (2000 * j);
+    cube.position.z = Math.sin(r * Math.PI * 2) * (2000 * j);
+    scene.add(cube);
   }
 }
 ```
