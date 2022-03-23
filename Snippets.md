@@ -177,8 +177,19 @@ function updateParticles() {
 
 <details>
 <summary>Full scene setup</summary>
+
 #### HTML
+
+```
+foo
+```
+
 #### Javascript
+
+```
+bar
+```
+
 </details>
 
 ## WebAudio API
