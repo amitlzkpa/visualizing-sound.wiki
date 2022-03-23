@@ -191,6 +191,23 @@ audioSouceNode.connect(audioContext.destination);
 audioSouceNode.start(0);
 ```
 
+### Play an audio file from URL with a connected analyser node (async)
+
+```
+let audioSrcURL = "<YOUR-AUDIO-SRC-URL>";
+let audioContext = new AudioContext();
+let resp = await fetch(audioSrcURL, { responseType: "arraybuffer" });
+let audio = await resp.arrayBuffer();
+let buffer = await audioContext.decodeAudioData(audio);
+let audioSouceNode = audioContext.createBufferSource();
+audioSouceNode.buffer = buffer;
+let analyser = audioContext.createAnalyser();
+analyser.fftSize = 512;
+audioSouceNode.connect(analyser);
+analyser.connect(audioContext.destination);
+audioSouceNode.start(0);
+```
+
 ### Setting up analyser  
 
 ```
