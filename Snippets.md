@@ -191,6 +191,12 @@ function updateParticles() {
 
 ```
 
+<details>
+<summary>Full scene setup</summary>
+#### HTML
+#### Javascript
+</details>
+
 ## WebAudio API
 
 ### Setting up analyser  
