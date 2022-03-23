@@ -270,6 +270,20 @@ scene.add(cube);
 
 ## WebAudio API
 
+### Play an audio file from URL (async)
+
+```
+let audioSrcURL = "<YOUR-AUDIO-SRC-URL>";
+let audioContext = new AudioContext();
+let resp = await fetch(audioSrcURL, { responseType: "arraybuffer" });
+let audio = await resp.arrayBuffer();
+let buffer = await audioContext.decodeAudioData(audio);
+let audioSouceNode = audioContext.createBufferSource();
+audioSouceNode.buffer = buffer;
+audioSouceNode.connect(audioContext.destination);
+audioSouceNode.start(0);
+```
+
 ### Setting up analyser  
 
 ```
