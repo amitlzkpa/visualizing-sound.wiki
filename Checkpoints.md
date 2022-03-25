@@ -17,7 +17,7 @@
 ### WebAudio API Analyser
 
 [Sandbox](https://codesandbox.io/s/04-connect-to-webaudio-analyser-ym1w8g) | [Demo](https://ym1w8g.csb.app/)  
-![WebAudio API Analyse](/imgs/04-webaudio-api-analyser.png)  
+![WebAudio API Analyser](imgs/04-webaudio-api-analyser.png)  
 
 ### Update Particles
 
